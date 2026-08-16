@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | CareerSense</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #07111f;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            height: 76px;
+            padding: 0 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: #38bdf8;
+        }
+
+        .back {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back:hover {
+            color: #ffffff;
+        }
+
+        .page {
+            min-height: calc(100vh - 76px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 45px 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1050px;
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            background: #0b1829;
+            border: 1px solid #22344a;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.35);
+        }
+
+        .intro {
+            padding: 55px;
+            background: linear-gradient(145deg, #0d2238, #081522);
+            border-right: 1px solid #22344a;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .tag {
+            color: #38bdf8;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .intro h1 {
+            font-size: 40px;
+            line-height: 1.08;
+            letter-spacing: -1.5px;
+            margin-bottom: 18px;
+        }
+
+        .intro h1 span {
+            color: #38bdf8;
+        }
+
+        .intro p {
+            color: #91a4ba;
+            line-height: 1.7;
+            font-size: 15px;
+            margin-bottom: 30px;
+        }
+
+        .benefit {
+            display: flex;
+            gap: 13px;
+            margin-bottom: 18px;
+        }
+
+        .icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: rgba(56,189,248,0.1);
+            border: 1px solid rgba(56,189,248,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .benefit strong {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+
+        .benefit span {
+            color: #718198;
+            font-size: 11px;
+        }
+
+        .form-section {
+            padding: 45px 55px;
+        }
+
+        .form-section h2 {
+            font-size: 27px;
+            margin-bottom: 7px;
+        }
+
+        .subtitle {
+            color: #718198;
+            font-size: 13px;
+            margin-bottom: 28px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 17px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            color: #b8c7d9;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px 14px;
+            background: #081522;
+            border: 1px solid #2a3d53;
+            border-radius: 8px;
+            color: #ffffff;
+            outline: none;
+            font-size: 13px;
+        }
+
+        input:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 3px rgba(56,189,248,0.08);
+        }
+
+        input::placeholder {
+            color: #53657a;
+        }
+
+        .hint {
+            color: #53657a;
+            font-size: 10px;
+        }
+
+        .submit {
+            width: 100%;
+            border: none;
+            background: #38bdf8;
+            color: #03111d;
+            padding: 14px;
+            border-radius: 8px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 25px;
+            font-size: 14px;
+        }
+
+        .submit:hover {
+            background: #7dd3fc;
+        }
+
+        .login {
+            text-align: center;
+            margin-top: 20px;
+            color: #718198;
+            font-size: 12px;
+        }
+
+        .login a {
+            color: #38bdf8;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media (max-width: 850px) {
+            .container {
+                grid-template-columns: 1fr;
+                max-width: 600px;
+            }
+
+            .intro {
+                display: none;
+            }
+
+            .form-section {
+                padding: 40px 30px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .navbar {
+                padding: 0 5%;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .field.full {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Career<span>Sense</span></div>
+        <a href="/" class="back">← Back to home</a>
+    </nav>
+
+    <main class="page">
+
+        <div class="container">
+
+            <section class="intro">
+
+                <div class="tag">Career Intelligence Platform</div>
+
+                <h1>
+                    Your career.<br>
+                    <span>Smarter.</span>
+                </h1>
+
+                <p>
+                    Create your CareerSense profile and discover opportunities
+                    that match your skills, experience and career goals.
+                </p>
+
+                <div class="benefit">
+                    <div class="icon">🎯</div>
+                    <div>
+                        <strong>Personalized Job Matching</strong>
+                        <span>Discover roles based on your profile.</span>
+                    </div>
+                </div>
+
+                <div class="benefit">
+                    <div class="icon">🧠</div>
+                    <div>
+                        <strong>Skill-Based Analysis</strong>
+                        <span>Understand how your skills match jobs.</span>
+                    </div>
+                </div>
+
+                <div class="benefit">
+                    <div class="icon">📈</div>
+                    <div>
+                        <strong>Career Insights</strong>
+                        <span>Make better decisions about your next move.</span>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="form-section">
+
+                <h2>Create your profile</h2>
+
+                <p class="subtitle">
+                    Enter your details to start your career analysis.
+                </p>
+
+                <form method="POST" action="/signup">
+
+                    <div class="form-grid">
+
+                        <div class="field">
+                            <label>Username</label>
+                            <input
+                                type="text"
+                                name="username"
+                                placeholder="Choose a username"
+                                required
+                            >
+                        </div>
+
+                        <div class="field">
+                            <label>Password</label>
+                            <input
+                                type="password"
+                                name="password"
+                                placeholder="Create a password"
+                                required
+                            >
+                        </div>
+
+                        <div class="field">
+                            <label>Full Name</label>
+                            <input
+                                type="text"
+                                name="name"
+                                placeholder="Your full name"
+                                required
+                            >
+                        </div>
+
+                        <div class="field">
+                            <label>Email</label>
+                            <input
+                                type="email"
+                                name="email"
+                                placeholder="you@example.com"
+                                required
+                            >
+                        </div>
+
+                        <div class="field">
+                            <label>Years of Experience</label>
+                            <input
+                                type="number"
+                                name="experience"
+                                min="0"
+                                placeholder="e.g. 0"
+                                required
+                            >
+                        </div>
+
+                        <div class="field">
+                            <label>Target Job Role</label>
+                            <input
+                                type="text"
+                                name="designation"
+                                placeholder="e.g. Software Developer"
+                                required
+                            >
+                        </div>
+
+                        <div class="field full">
+                            <label>Technical Skills</label>
+                            <input
+                                type="text"
+                                name="skills"
+                                placeholder="e.g. Java, Python, SQL, HTML, CSS"
+                                required
+                            >
+                            <span class="hint">
+                                Separate multiple skills using commas.
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="submit">
+                        Create CareerSense Profile →
+                    </button>
+
+                </form>
+
+                <div class="login">
+                    Already have an account?
+                    <a href="/login">Sign in</a>
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

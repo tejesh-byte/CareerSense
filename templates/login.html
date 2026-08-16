@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | CareerSense</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #07111f;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            height: 76px;
+            padding: 0 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: #38bdf8;
+        }
+
+        .back {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back:hover {
+            color: #ffffff;
+        }
+
+        .page {
+            min-height: calc(100vh - 76px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 470px;
+            background: #0b1829;
+            border: 1px solid #22344a;
+            border-radius: 20px;
+            padding: 48px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.35);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 12px;
+            border-radius: 20px;
+            background: rgba(56,189,248,0.08);
+            border: 1px solid rgba(56,189,248,0.2);
+            color: #7dd3fc;
+            font-size: 11px;
+            margin-bottom: 22px;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #38bdf8;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #718198;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .field {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            color: #b8c7d9;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            background: #081522;
+            border: 1px solid #2a3d53;
+            border-radius: 8px;
+            color: #ffffff;
+            outline: none;
+            font-size: 13px;
+        }
+
+        input:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 3px rgba(56,189,248,0.08);
+        }
+
+        input::placeholder {
+            color: #53657a;
+        }
+
+        .submit {
+            width: 100%;
+            border: none;
+            background: #38bdf8;
+            color: #03111d;
+            padding: 14px;
+            border-radius: 8px;
+            font-weight: 800;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .submit:hover {
+            background: #7dd3fc;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 28px 0;
+            color: #53657a;
+            font-size: 11px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            height: 1px;
+            background: #22344a;
+            flex: 1;
+        }
+
+        .signup {
+            text-align: center;
+            color: #718198;
+            font-size: 12px;
+        }
+
+        .signup a {
+            color: #38bdf8;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .security {
+            text-align: center;
+            margin-top: 24px;
+            color: #53657a;
+            font-size: 10px;
+        }
+
+        @media (max-width: 550px) {
+            .login-card {
+                padding: 35px 25px;
+            }
+
+            .navbar {
+                padding: 0 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Career<span>Sense</span></div>
+        <a href="/" class="back">← Back to home</a>
+    </nav>
+
+    <main class="page">
+
+        <div class="login-card">
+
+            <div class="badge">
+                <span class="dot"></span>
+                CAREERSENSE ACCOUNT
+            </div>
+
+            <h1>Welcome back</h1>
+
+            <p class="subtitle">
+                Sign in to access your personalized career recommendations
+                and insights.
+            </p>
+
+            <form method="POST" action="/login">
+
+                <div class="field">
+                    <label>USERNAME</label>
+                    <input
+                        type="text"
+                        name="username"
+                        placeholder="Enter your username"
+                        required
+                    >
+                </div>
+
+                <div class="field">
+                    <label>PASSWORD</label>
+                    <input
+                        type="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="submit">
+                    Sign In to CareerSense →
+                </button>
+
+            </form>
+
+            <div class="divider">OR</div>
+
+            <div class="signup">
+                New to CareerSense?
+                <a href="/signup">Create an account</a>
+            </div>
+
+            <div class="security">
+                🔒 Your profile information is securely stored.
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

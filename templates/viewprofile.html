@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Dashboard | CareerSense</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #07111f;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            height: 72px;
+            padding: 0 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #1d2d40;
+            background: #081522;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: #38bdf8;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav a {
+            color: #91a4ba;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .nav a:hover {
+            color: #ffffff;
+        }
+
+        .logout {
+            border: 1px solid #2b4057;
+            padding: 9px 15px;
+            border-radius: 7px;
+        }
+
+        .page {
+            max-width: 1400px;
+            margin: auto;
+            padding: 45px 6%;
+        }
+
+        .welcome {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 30px;
+        }
+
+        .eyebrow {
+            color: #38bdf8;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.3px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 36px;
+            letter-spacing: -1px;
+        }
+
+        .welcome p {
+            color: #718198;
+            margin-top: 9px;
+            font-size: 14px;
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #4ade80;
+            background: rgba(74,222,128,0.08);
+            border: 1px solid rgba(74,222,128,0.18);
+            padding: 9px 13px;
+            border-radius: 20px;
+            font-size: 11px;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #4ade80;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 20px;
+        }
+
+        .card {
+            background: #0b1829;
+            border: 1px solid #22344a;
+            border-radius: 16px;
+            padding: 25px;
+        }
+
+        .profile-card {
+            min-height: 330px;
+        }
+
+        .card-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .card-title h2 {
+            font-size: 17px;
+        }
+
+        .card-title span {
+            color: #718198;
+            font-size: 11px;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .avatar {
+            width: 62px;
+            height: 62px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #38bdf8, #2563eb);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .profile-header h3 {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .profile-header p {
+            color: #718198;
+            font-size: 12px;
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .detail {
+            background: #081522;
+            border: 1px solid #1d3045;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .detail label {
+            display: block;
+            color: #53657a;
+            font-size: 10px;
+            text-transform: uppercase;
+            margin-bottom: 7px;
+        }
+
+        .detail strong {
+            color: #dbeafe;
+            font-size: 13px;
+        }
+
+        .readiness {
+            text-align: center;
+        }
+
+        .circle {
+            width: 145px;
+            height: 145px;
+            border-radius: 50%;
+            margin: 15px auto 20px;
+            background: conic-gradient(
+                #38bdf8 0deg 288deg,
+                #1b2b3e 288deg 360deg
+            );
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .circle-inner {
+            width: 115px;
+            height: 115px;
+            border-radius: 50%;
+            background: #0b1829;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .circle-inner strong {
+            font-size: 28px;
+        }
+
+        .circle-inner span {
+            color: #718198;
+            font-size: 10px;
+            margin-top: 4px;
+        }
+
+        .readiness h3 {
+            font-size: 16px;
+            margin-bottom: 7px;
+        }
+
+        .readiness p {
+            color: #718198;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .skills-card {
+            grid-column: 1 / -1;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .skill {
+            color: #bfe8ff;
+            background: rgba(56,189,248,0.08);
+            border: 1px solid rgba(56,189,248,0.18);
+            padding: 9px 13px;
+            border-radius: 7px;
+            font-size: 11px;
+        }
+
+        .action-card {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(
+                100deg,
+                #0c2035,
+                #0b1829
+            );
+        }
+
+        .action-card h2 {
+            font-size: 20px;
+            margin-bottom: 7px;
+        }
+
+        .action-card p {
+            color: #718198;
+            font-size: 12px;
+        }
+
+        .analyze {
+            background: #38bdf8;
+            color: #03111d;
+            text-decoration: none;
+            padding: 14px 22px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 13px;
+        }
+
+        .analyze:hover {
+            background: #7dd3fc;
+        }
+
+        .insights {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .insight {
+            background: #081522;
+            border: 1px solid #1d3045;
+            border-radius: 11px;
+            padding: 18px;
+        }
+
+        .insight-icon {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .insight strong {
+            display: block;
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+
+        .insight span {
+            color: #718198;
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 900px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-card,
+            .action-card {
+                grid-column: auto;
+            }
+
+            .welcome {
+                align-items: flex-start;
+                gap: 20px;
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .details,
+            .insights {
+                grid-template-columns: 1fr;
+            }
+
+            .action-card {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Career<span>Sense</span>
+        </div>
+
+        <div class="nav">
+            <a href="/view_profile/{{ username }}">Dashboard</a>
+            <a href="/logout" class="logout">Log out</a>
+        </div>
+
+    </nav>
+
+    <main class="page">
+
+        <section class="welcome">
+
+            <div>
+                <div class="eyebrow">Career Intelligence Dashboard</div>
+
+                <h1>Welcome back, {{ name }}.</h1>
+
+                <p>
+                    Your personalized career profile is ready for analysis.
+                </p>
+            </div>
+
+            <div class="status">
+                <span class="dot"></span>
+                Profile Active
+            </div>
+
+        </section>
+
+        <div class="grid">
+
+            <section class="card profile-card">
+
+                <div class="card-title">
+                    <h2>Your Career Profile</h2>
+                    <span>PROFILE DATA</span>
+                </div>
+
+                <div class="profile-header">
+
+                    <div class="avatar">
+                        {{ name[0]|upper }}
+                    </div>
+
+                    <div>
+                        <h3>{{ name }}</h3>
+                        <p>{{ email }}</p>
+                    </div>
+
+                </div>
+
+                <div class="details">
+
+                    <div class="detail">
+                        <label>Target Role</label>
+                        <strong>{{ designation }}</strong>
+                    </div>
+
+                    <div class="detail">
+                        <label>Experience</label>
+                        <strong>{{ experience }} years</strong>
+                    </div>
+
+                    <div class="detail">
+                        <label>Career Status</label>
+                        <strong>Actively Exploring</strong>
+                    </div>
+
+                    <div class="detail">
+                        <label>Recommendation Engine</label>
+                        <strong>AI Matching Enabled</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="card readiness">
+
+                <div class="card-title">
+                    <h2>Career Readiness</h2>
+                    <span>ESTIMATE</span>
+                </div>
+
+                <div class="circle">
+
+                    <div class="circle-inner">
+                        <strong>80%</strong>
+                        <span>PROFILE SCORE</span>
+                    </div>
+
+                </div>
+
+                <h3>Good starting profile</h3>
+
+                <p>
+                    Complete the career analysis to discover your strongest
+                    job matches and potential skill gaps.
+                </p>
+
+            </section>
+
+            <section class="card skills-card">
+
+                <div class="card-title">
+                    <h2>Technical Skills</h2>
+                    <span>YOUR SKILL SET</span>
+                </div>
+
+                <div class="skill-list">
+
+                    {% for skill in skills.split(',') %}
+
+                    <span class="skill">
+                        {{ skill.strip() }}
+                    </span>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+            <section class="card action-card">
+
+                <div>
+                    <h2>Ready to discover your best opportunities?</h2>
+
+                    <p>
+                        Analyze your profile against available jobs using
+                        CareerSense's recommendation engine.
+                    </p>
+                </div>
+
+                <a
+                    class="analyze"
+                    href="/recommend_jobs?skills={{ skills }}&designation={{ designation }}&experience={{ experience }}"
+                >
+                    Analyze My Career →
+                </a>
+
+            </section>
+
+        </div>
+
+        <div class="insights">
+
+            <div class="insight">
+                <div class="insight-icon">🎯</div>
+                <strong>Job Match Analysis</strong>
+                <span>
+                    Compare your skills and target role against available
+                    opportunities.
+                </span>
+            </div>
+
+            <div class="insight">
+                <div class="insight-icon">🧩</div>
+                <strong>Skill Gap Detection</strong>
+                <span>
+                    Identify skills that could improve your suitability for
+                    target positions.
+                </span>
+            </div>
+
+            <div class="insight">
+                <div class="insight-icon">📈</div>
+                <strong>Career Insights</strong>
+                <span>
+                    Turn your profile data into practical career decisions.
+                </span>
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

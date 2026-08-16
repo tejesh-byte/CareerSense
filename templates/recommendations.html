@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Matches | CareerSense</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #07111f;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            height: 72px;
+            padding: 0 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #081522;
+            border-bottom: 1px solid #1d2d40;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: #38bdf8;
+        }
+
+        .nav {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav a {
+            color: #91a4ba;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .nav a:hover {
+            color: #ffffff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 45px 6%;
+        }
+
+        .header {
+            margin-bottom: 32px;
+        }
+
+        .eyebrow {
+            color: #38bdf8;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 36px;
+            letter-spacing: -1px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #718198;
+            font-size: 14px;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 28px;
+        }
+
+        .summary-card {
+            background: #0b1829;
+            border: 1px solid #22344a;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .summary-card span {
+            display: block;
+            color: #718198;
+            font-size: 10px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .summary-card strong {
+            font-size: 18px;
+            color: #dbeafe;
+        }
+
+        .results-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .results-title h2 {
+            font-size: 19px;
+        }
+
+        .results-title span {
+            color: #718198;
+            font-size: 11px;
+        }
+
+        .job-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .job-card {
+            background: #0b1829;
+            border: 1px solid #22344a;
+            border-radius: 14px;
+            padding: 22px;
+            transition: 0.2s ease;
+        }
+
+        .job-card:hover {
+            border-color: #38bdf8;
+            transform: translateY(-2px);
+        }
+
+        .job-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .job-info {
+            flex: 1;
+        }
+
+        .job-info h3 {
+            font-size: 17px;
+            margin-bottom: 7px;
+        }
+
+        .company {
+            color: #38bdf8;
+            font-size: 12px;
+            margin-bottom: 13px;
+        }
+
+        .meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            background: #081522;
+            border: 1px solid #20344a;
+            color: #91a4ba;
+            padding: 6px 9px;
+            border-radius: 6px;
+            font-size: 10px;
+        }
+
+        .salary {
+            color: #4ade80;
+        }
+
+        .score-box {
+            min-width: 100px;
+            text-align: center;
+        }
+
+        .score {
+            width: 72px;
+            height: 72px;
+            margin: auto;
+            border-radius: 50%;
+            background: #102b3d;
+            border: 3px solid #38bdf8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #7dd3fc;
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .score-label {
+            color: #53657a;
+            font-size: 9px;
+            margin-top: 7px;
+            text-transform: uppercase;
+        }
+
+        .skills {
+            margin-top: 17px;
+            padding-top: 15px;
+            border-top: 1px solid #1b2b3e;
+        }
+
+        .skills-label {
+            color: #53657a;
+            font-size: 9px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .skills-text {
+            color: #b8c7d9;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .analysis {
+            margin-top: 18px;
+            padding-top: 17px;
+            border-top: 1px solid #1b2b3e;
+        }
+
+        .analysis-title {
+            color: #dbeafe;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 13px;
+        }
+
+        .analysis-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+            color: #718198;
+            font-size: 10px;
+        }
+
+        .analysis-row strong {
+            color: #7dd3fc;
+        }
+
+        .bar {
+            width: 100%;
+            height: 6px;
+            background: #17283b;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 6px;
+        }
+
+        .bar div {
+            height: 100%;
+            background: #38bdf8;
+            border-radius: 10px;
+        }
+
+        .analysis-note {
+            margin-top: 15px;
+            padding: 11px 13px;
+            background: #081522;
+            border: 1px solid #1d3045;
+            border-radius: 8px;
+            color: #718198;
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+        .analysis-note strong {
+            color: #b8c7d9;
+        }
+
+        .skill-insight {
+            margin-top: 16px;
+            padding: 15px;
+            background: #081522;
+            border: 1px solid #1d3045;
+            border-radius: 9px;
+        }
+
+        .skill-insight-title {
+            color: #dbeafe;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .skill-section {
+            margin-top: 11px;
+        }
+
+        .skill-section-label {
+            display: block;
+            color: #53657a;
+            font-size: 9px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .skill-value {
+            font-size: 10px;
+            line-height: 1.6;
+        }
+
+        .skill-value.matched {
+            color: #4ade80;
+        }
+
+        .skill-value.missing {
+            color: #fbbf24;
+        }
+
+        .empty {
+            text-align: center;
+            background: #0b1829;
+            border: 1px solid #22344a;
+            border-radius: 14px;
+            padding: 60px 20px;
+        }
+
+        .empty h2 {
+            margin-bottom: 10px;
+        }
+
+        .empty p {
+            color: #718198;
+            font-size: 13px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            color: #38bdf8;
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+        .back:hover {
+            color: #7dd3fc;
+        }
+
+        @media (max-width: 700px) {
+
+            .summary {
+                grid-template-columns: 1fr;
+            }
+
+            .job-top {
+                flex-direction: column;
+            }
+
+            .score-box {
+                text-align: left;
+            }
+
+            .score {
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Career<span>Sense</span>
+        </div>
+
+        <div class="nav">
+            <a href="/view_profile/{{ username }}">Dashboard</a>
+            <a href="/logout">Log out</a>
+        </div>
+
+    </nav>
+
+    <main class="container">
+
+        <section class="header">
+
+            <div class="eyebrow">
+                AI-Powered Career Analysis
+            </div>
+
+            <h1>Your Best-Matched Opportunities</h1>
+
+            <p>
+                CareerSense analyzed available roles against your skills,
+                target role and experience.
+            </p>
+
+        </section>
+
+        {% if recommendations and recommendations[0].get('message') %}
+
+        <div class="empty">
+
+            <h2>No strong matches found</h2>
+
+            <p>
+                Try adding more technical skills or changing your target role.
+            </p>
+
+            <a class="back" href="/view_profile/{{ username }}">
+                ← Back to dashboard
+            </a>
+
+        </div>
+
+        {% else %}
+
+        <section class="summary">
+
+            <div class="summary-card">
+                <span>Analysis Engine</span>
+                <strong>TF-IDF + Similarity</strong>
+            </div>
+
+            <div class="summary-card">
+                <span>Opportunities Found</span>
+                <strong>{{ recommendations|length }}</strong>
+            </div>
+
+            <div class="summary-card">
+                <span>Ranking Method</span>
+                <strong>Multi-Factor Match</strong>
+            </div>
+
+        </section>
+
+        <div class="results-title">
+
+            <h2>Recommended Jobs</h2>
+
+            <span>Ranked by compatibility</span>
+
+        </div>
+
+        <section class="job-list">
+
+            {% for job in recommendations %}
+
+            <article class="job-card">
+
+                <div class="job-top">
+
+                    <div class="job-info">
+
+                        <h3>
+                            {{ job.get('Job Title', 'Software Opportunity') }}
+                        </h3>
+
+                        <div class="company">
+                            {{ job.get('Company', 'Company information unavailable') }}
+                        </div>
+
+                        <div class="meta">
+
+                            <span class="tag">
+                                {{ job.get('Job Experience', 'Experience not specified') }}
+                            </span>
+
+                            <span class="tag">
+                                {{ job.get('Role Category', 'Technology') }}
+                            </span>
+
+                            <span class="tag">
+                                {{ job.get('Industry', 'IT') }}
+                            </span>
+
+                            {% if job.get('Job Salary') %}
+
+                            <span class="tag salary">
+                                {{ job.get('Job Salary') }}
+                            </span>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                    <div class="score-box">
+
+                        {% set score = job.get('Match Score', 0) %}
+
+                        <div class="score">
+                            {{ "%.0f"|format(score) }}%
+                        </div>
+
+                        <div class="score-label">
+                            Match Score
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="skills">
+
+                    <div class="skills-label">
+                        Required Skills
+                    </div>
+
+                    <div class="skills-text">
+                        {{ job.get('Key Skills', 'Skills information unavailable') }}
+                    </div>
+
+                </div>
+
+                <div class="analysis">
+
+                    <div class="analysis-title">
+                        Match Analysis
+                    </div>
+
+                    <div class="analysis-row">
+                        <span>Skills Match</span>
+
+                        <strong>
+                            {{ "%.0f"|format(job.get('Skills Match', 0)) }}%
+                        </strong>
+                    </div>
+
+                    <div class="bar">
+                        <div style="width: {{ job.get('Skills Match', 0) }}%"></div>
+                    </div>
+
+                    <div class="analysis-row">
+                        <span>Role Match</span>
+
+                        <strong>
+                            {{ "%.0f"|format(job.get('Role Match', 0)) }}%
+                        </strong>
+                    </div>
+
+                    <div class="bar">
+                        <div style="width: {{ job.get('Role Match', 0) }}%"></div>
+                    </div>
+
+                    <div class="analysis-row">
+                        <span>Experience Match</span>
+
+                        <strong>
+                            {{ "%.0f"|format(job.get('Experience Match', 0)) }}%
+                        </strong>
+                    </div>
+
+                    <div class="bar">
+                        <div style="width: {{ job.get('Experience Match', 0) }}%"></div>
+                    </div>
+
+                    <div class="analysis-note">
+                        <strong>How CareerSense calculated this:</strong>
+                        Skills contribute 50%, job-role similarity contributes
+                        30%, and experience compatibility contributes 20%.
+                    </div>
+
+                    <div class="skill-insight">
+
+                        <div class="skill-insight-title">
+                            🎯 Skill Gap Detection
+                        </div>
+
+                        <div class="skill-section">
+
+                            <span class="skill-section-label">
+                                Your Matched Skills
+                            </span>
+
+                            <div class="skill-value matched">
+                                {{ job.get('Matched Skills', 'None identified') }}
+                            </div>
+
+                        </div>
+
+                        <div class="skill-section">
+
+                            <span class="skill-section-label">
+                                Skills to Improve
+                            </span>
+
+                            <div class="skill-value missing">
+                                {{ job.get('Skill Gaps', 'No major skill gaps') }}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+        </section>
+
+        {% endif %}
+
+    </main>
+
+</body>
+</html>
